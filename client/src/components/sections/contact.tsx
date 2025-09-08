@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactSchema, type InsertContact } from "@shared/schema";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,17 +9,27 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 import AnimatedSection from "@/components/ui/animated-section";
 
+// Schema for static form (Netlify Forms compatible)
+const contactSchema = z.object({
+  name: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+  email: z.string().email("Email inválido"),
+  phone: z.string().optional(),
+  company: z.string().optional(),
+  service: z.string().optional(),
+  message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres"),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
+
 export default function Contact() {
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm<InsertContact>({
-    resolver: zodResolver(insertContactSchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -31,31 +40,36 @@ export default function Contact() {
     },
   });
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContact) => {
-      return await apiRequest("POST", "/api/contact", data);
-    },
-    onSuccess: () => {
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    try {
+      // For static deployment, we'll use Netlify Forms
+      const formData = new FormData();
+      formData.append("form-name", "contact");
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("phone", data.phone || "");
+      formData.append("company", data.company || "");
+      formData.append("service", data.service || "");
+      formData.append("message", data.message);
+
+      await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData as any).toString(),
+      });
+
       toast({
         title: "Mensagem enviada com sucesso!",
         description: "Entraremos em contacto brevemente.",
       });
       form.reset();
-      queryClient.invalidateQueries({ queryKey: ["/api/contacts"] });
-    },
-    onError: (error: any) => {
+    } catch (error) {
       toast({
         title: "Erro ao enviar mensagem",
-        description: error.message || "Verifique os dados e tente novamente.",
+        description: "Verifique os dados e tente novamente.",
         variant: "destructive",
       });
-    },
-  });
-
-  const onSubmit = async (data: InsertContact) => {
-    setIsSubmitting(true);
-    try {
-      await contactMutation.mutateAsync(data);
     } finally {
       setIsSubmitting(false);
     }
@@ -128,7 +142,12 @@ export default function Contact() {
             <Card className="shadow-xl border-0">
               <CardContent className="p-8">
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <form 
+                    onSubmit={form.handleSubmit(onSubmit)} 
+                    className="space-y-6"
+                    data-netlify="true"
+                    name="contact"
+                  >
                     <div className="grid md:grid-cols-2 gap-6">
                       <FormField
                         control={form.control}
@@ -275,11 +294,11 @@ export default function Contact() {
                     <Button 
                       type="submit" 
                       size="lg"
-                      disabled={isSubmitting || contactMutation.isPending}
+                      disabled={isSubmitting}
                       className="w-full primary-gradient hover:primary-hover-gradient text-primary-foreground py-4 font-semibold text-lg transition-all transform hover:scale-105"
                       data-testid="contact-submit-btn"
                     >
-                      {isSubmitting || contactMutation.isPending ? (
+                      {isSubmitting ? (
                         <div className="flex items-center">
                           <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
                           Enviando...
