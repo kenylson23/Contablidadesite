@@ -14,13 +14,13 @@
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(215 30% 15%);
   --secondary-foreground: hsl(0 0% 100%);
-  --muted: hsl(215 20% 96%);
-  --muted-foreground: hsl(215 15% 45%);
+  --muted: hsl(215 20% 94%);
+  --muted-foreground: hsl(215 15% 35%);
   --accent: hsl(0 74% 45%);
   --accent-foreground: hsl(0 0% 100%);
   --destructive: hsl(356 84% 57%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(215 20% 90%);
+  --border: hsl(215 20% 85%);
   --input: hsl(215 20% 96%);
   --ring: hsl(0 74% 45%);
   --chart-1: hsl(0 74% 45%);
@@ -112,5 +112,20 @@
   .animate-fade-in-up.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+  
+  .text-enhanced-contrast {
+    color: hsl(215 30% 10%);
+    font-weight: 500;
+  }
+  
+  .bg-enhanced-contrast {
+    background-color: hsl(0 0% 98%);
+  }
+  
+  .nav-blur-effect {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(215, 220, 235, 0.3);
   }
 }
