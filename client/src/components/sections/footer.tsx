@@ -111,7 +111,18 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-12 pt-8 text-center text-gray-300">
-          <p>&copy; 2024 Ganhos e Perdas. Todos os direitos reservados. | Política de Privacidade | Termos de Serviço</p>
+          <p>&copy; 2025 Ganhos e Perdas. Todos os direitos reservados. | Política de Privacidade | Termos de Serviço</p>
+          <p className="mt-2 text-sm">
+            Feito por <a 
+              href="https://www.instagram.com/keny_ggg/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-primary hover:text-primary/80 transition-colors font-medium"
+              data-testid="footer-developer-link"
+            >
+              Kenylson Lourenço
+            </a>
+          </p>
         </div>
       </div>
     </footer>
