@@ -34,10 +34,10 @@ export default function CTA() {
               onClick={scrollToContact}
               variant="outline" 
               size="lg"
-              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-secondary transition-all"
+              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:!text-secondary transition-all group"
               data-testid="cta-meeting-btn"
             >
-              <Calendar className="mr-2 h-5 w-5" />
+              <Calendar className="mr-2 h-5 w-5 group-hover:text-secondary" />
               Agendar Reunião
             </Button>
           </div>

@@ -58,10 +58,10 @@ export default function Hero() {
               <Button 
                 variant="outline" 
                 size="lg"
-                className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-secondary transition-all"
+                className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:!text-secondary transition-all group"
                 data-testid="hero-presentation-btn"
               >
-                <Play className="mr-2 h-5 w-5" />
+                <Play className="mr-2 h-5 w-5 group-hover:text-secondary" />
                 Ver Apresentação
               </Button>
             </motion.div>
