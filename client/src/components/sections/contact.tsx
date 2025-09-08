@@ -69,8 +69,8 @@ export default function Contact() {
     },
     {
       icon: Phone,
-      title: "Telefone",
-      details: "+244 923 456 789"
+      title: "WhatsApp",
+      details: "+244 949 639 932"
     },
     {
       icon: Mail,
@@ -105,7 +105,19 @@ export default function Contact() {
                   </div>
                   <div>
                     <div className="font-semibold text-card-foreground">{info.title}</div>
-                    <div className="text-muted-foreground">{info.details}</div>
+                    {info.title === "WhatsApp" ? (
+                      <a 
+                        href="https://wa.me/244949639932" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+                        data-testid="contact-whatsapp-link"
+                      >
+                        {info.details}
+                      </a>
+                    ) : (
+                      <div className="text-muted-foreground">{info.details}</div>
+                    )}
                   </div>
                 </div>
               ))}

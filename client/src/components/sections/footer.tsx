@@ -100,7 +100,15 @@ export default function Footer() {
               </li>
               <li className="flex items-center space-x-3">
                 <span className="text-primary">📞</span>
-                <span>+244 923 456 789</span>
+                <a 
+                  href="https://wa.me/244949639932" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                  data-testid="footer-whatsapp-link"
+                >
+                  +244 949 639 932
+                </a>
               </li>
               <li className="flex items-center space-x-3">
                 <span className="text-primary">✉️</span>

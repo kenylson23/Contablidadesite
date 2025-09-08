@@ -60,10 +60,16 @@ export default function Navigation() {
                 {item.label}
               </button>
             ))}
-            <div className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-4 py-2 rounded-lg hover:bg-muted/20 transition-colors">
+            <a 
+              href="https://wa.me/244949639932" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-4 py-2 rounded-lg hover:bg-muted/20 transition-colors"
+              data-testid="nav-whatsapp-link"
+            >
               <Phone className="h-4 w-4 text-primary animate-pulse" />
-              <span className="text-sm">+244 923 456 789</span>
-            </div>
+              <span className="text-sm">+244 949 639 932</span>
+            </a>
             <Button
               onClick={() => scrollToSection("contato")}
               className="primary-gradient hover:primary-hover-gradient text-primary-foreground px-6 py-2 font-semibold transition-all transform hover:scale-105 hover:shadow-lg"
@@ -75,10 +81,16 @@ export default function Navigation() {
 
           {/* Medium Screen Navigation */}
           <div className="hidden md:flex lg:hidden items-center space-x-4">
-            <div className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-3 py-2 rounded-lg">
+            <a 
+              href="https://wa.me/244949639932" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-3 py-2 rounded-lg hover:bg-muted/20 transition-colors"
+              data-testid="nav-mobile-whatsapp-link"
+            >
               <Phone className="h-4 w-4 text-primary" />
-              <span className="text-sm">+244 923 456 789</span>
-            </div>
+              <span className="text-sm">+244 949 639 932</span>
+            </a>
             <Button
               onClick={() => scrollToSection("contato")}
               className="primary-gradient hover:primary-hover-gradient text-primary-foreground px-4 py-2 font-semibold transition-all"

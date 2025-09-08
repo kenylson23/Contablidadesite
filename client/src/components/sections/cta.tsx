@@ -24,11 +24,12 @@ export default function CTA() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg"
+              onClick={() => window.open('https://wa.me/244949639932', '_blank')}
               className="primary-gradient hover:primary-hover-gradient text-primary-foreground px-8 py-4 font-semibold text-lg transition-all transform hover:scale-105 hover:shadow-xl"
-              data-testid="cta-call-btn"
+              data-testid="cta-whatsapp-btn"
             >
               <Phone className="mr-2 h-5 w-5" />
-              Ligar Agora: +244 923 456 789
+              WhatsApp: +244 949 639 932
             </Button>
             <Button 
               onClick={scrollToContact}
