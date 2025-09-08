@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, TrendingUp } from "lucide-react";
+import { Menu, TrendingUp, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Navigation() {
@@ -49,7 +49,7 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => (
               <button
                 key={item.href}
@@ -60,9 +60,28 @@ export default function Navigation() {
                 {item.label}
               </button>
             ))}
+            <div className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-4 py-2 rounded-lg hover:bg-muted/20 transition-colors">
+              <Phone className="h-4 w-4 text-primary animate-pulse" />
+              <span className="text-sm">+244 923 456 789</span>
+            </div>
             <Button
               onClick={() => scrollToSection("contato")}
               className="primary-gradient hover:primary-hover-gradient text-primary-foreground px-6 py-2 font-semibold transition-all transform hover:scale-105 hover:shadow-lg"
+              data-testid="nav-contact"
+            >
+              Contactar
+            </Button>
+          </div>
+
+          {/* Medium Screen Navigation */}
+          <div className="hidden md:flex lg:hidden items-center space-x-4">
+            <div className="flex items-center space-x-2 text-secondary font-semibold bg-muted/10 px-3 py-2 rounded-lg">
+              <Phone className="h-4 w-4 text-primary" />
+              <span className="text-sm">+244 923 456 789</span>
+            </div>
+            <Button
+              onClick={() => scrollToSection("contato")}
+              className="primary-gradient hover:primary-hover-gradient text-primary-foreground px-4 py-2 font-semibold transition-all"
               data-testid="nav-contact"
             >
               Contactar
