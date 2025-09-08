@@ -40,7 +40,10 @@ export class MemStorage implements IStorage {
     const contact: Contact = { 
       ...insertContact, 
       id, 
-      createdAt: new Date() 
+      createdAt: new Date(),
+      phone: insertContact.phone || null,
+      company: insertContact.company || null,
+      service: insertContact.service || null
     };
     this.contacts.set(id, contact);
     return contact;
