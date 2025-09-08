@@ -64,10 +64,10 @@ export default function Services() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <AnimatedSection key={service.title} delay={index * 0.1}>
-              <Card className="h-full group hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <Card className="h-full group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 hover:scale-105 cursor-pointer border-2 hover:border-primary/20">
                 <CardContent className="p-8">
-                  <div className="bg-primary/10 w-16 h-16 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                    <service.icon className="h-8 w-8 text-primary" />
+                  <div className="bg-primary/10 w-16 h-16 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                    <service.icon className="h-8 w-8 text-primary group-hover:text-white transition-colors duration-300" />
                   </div>
                   
                   <h3 className="text-2xl font-bold text-card-foreground mb-4">
